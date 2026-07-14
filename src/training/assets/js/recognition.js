@@ -13,9 +13,18 @@ function voiceListener() {
 
     recognition.onstart = () => {
         console.log("Luna está ativa e ouvindo!");
-        hello();
     };
-
+    recognition.onend = () => {
+        console.log('Reconhecimento de voz terminado.');
+        // Reinicia o reconhecimento após 500ms (meio segundo)
+        setTimeout(startRecognition, 500);
+      };
+      
+      // Função para iniciar o reconhecimento de voz
+      function startRecognition() {
+        recognition.start();
+      }
+      
     recognition.onresult = (event) => {
         const transcript = event.results[event.results.length - 1][0].transcript.toLowerCase();
         

@@ -2,9 +2,15 @@ const checkWakeWord = (transcript) => {
 
     const wakeWords = [
         'luna',
+        'lona',
         "luma",
         'yuna',
-        'bruna'
+        'bruna',
+        'lula',
+        'lu',
+        'lun',
+        'una',
+        'uma'
     ];
 
 

@@ -54,7 +54,7 @@ body {
   .startButton {
     --green: #1BFD9C;
     margin-bottom: 100px;
-    margin-top: -100px;
+    margin-top: -150px;
     font-size: 15px;
     padding: 0.7em 2.7em;
     letter-spacing: 0.06em;
@@ -68,6 +68,9 @@ body {
     background: linear-gradient(to right, rgba(27, 253, 156, 0.1) 1%, transparent 40%,transparent 60% , rgba(27, 253, 156, 0.1) 100%);
     color: var(--green);
     box-shadow: inset 0 0 10px rgba(27, 253, 156, 0.4), 0 0 9px 3px rgba(27, 253, 156, 0.1);
+}
+.button-legend{
+  margin-top: -75px;
 }
 
 .exportBtn {

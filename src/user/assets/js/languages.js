@@ -76,7 +76,7 @@ const languages = {
     'Panche': 'pa',
     'Persa': 'fa',
     'Polonês': 'pl',
-    'Português': 'pt',
+    'Português': 'pt-BR',
     'Punjabi': 'ma',
     'Quirguiz': 'ky',
     'Romeno': 'ro',

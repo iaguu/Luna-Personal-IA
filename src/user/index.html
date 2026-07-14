@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="assets/css/home.css">
     <link rel="stylesheet" href="assets/css/calendar.css">
     <link rel="stylesheet" href="assets/css/climate.css">
+    <link rel="stylesheet" href="assets/css/loader.css">
 
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
@@ -18,8 +19,8 @@
 
 
 
-        <!-- Script de Mask -->
-        <script src="assets/js/mask.js"></script>
+       <!-- Script de Manipulação de dados -->
+      <script src="assets/js/mask.js"></script>
 
        <!-- Script de Linguagens Salvas -->
        <script src="assets/js/languages.js"></script>
@@ -49,6 +50,7 @@
         <script src="assets/js/recognition.js"></script>
 
 </head>
+
 <body onload="loadWeather()">
 
   <audio id="audioPlayer" src="assets/audios/erro2.mp3" preload="auto"></audio>
@@ -64,33 +66,29 @@
 
   <main>
     <script>
-    function loadWeather() {
-      fetch('http://api.weatherapi.com/v1/forecast.json?key=32f05e4aab4f4aa7826101736240801 &q=SAO PAULO&days=1&aqi=no&alerts=yes')
-        .then(response => response.json())
-        .then(data => {
+async function loadWeather() {
+  try {
+    const response = await fetch('http://api.weatherapi.com/v1/forecast.json?key=32f05e4aab4f4aa7826101736240801&q=SAO PAULO&days=1&aqi=no&alerts=yes');
+    const data = await response.json();
 
-        const condition = () => {if(data.forecast.forecastday[0].day.condition.text == "Sunny"){return "Ensolarado"}}
-        const temp = data.forecast.forecastday[0].day.avgtemp_c + "ºC"
-        const minTemp = data.forecast.forecastday[0].day.mintemp_c + "ºC"
-        const maxTemp = data.forecast.forecastday[0].day.maxtemp_c + "ºC"
-
-        const climate = {condition, temp, minTemp, maxTemp}
-
-        $('#weather-status').html(condition);
-
-        $('#weather-temp').html(temp);
-
-        $('#weather-min').html(minTemp);
+    const condition = await traduzir(data.current.condition.text, "pt-BR");
     
-        $('#weather-max').html(maxTemp);
-    
+    const temp = Math.floor(data.current.temp_c) + "ºC";
+    const minTemp = Math.floor(data.forecast.forecastday[0].day.mintemp_c) + "ºC";
+    const maxTemp = Math.floor(data.forecast.forecastday[0].day.maxtemp_c) + "ºC";
 
-})
-    .catch(error => {
-        console.error('Ocorreu um erro:', error);
-    });
+    const climate = { condition, temp, minTemp, maxTemp };
 
-        }
+    $('#weather-status').html(condition);
+    $('#weather-temp').html(temp);
+    $('#weather-min').html(minTemp);
+    $('#weather-max').html(maxTemp);
+
+  } catch (error) {
+    console.error('Ocorreu um erro ao buscar o clima: ', error);
+  }
+}
+
     </script>
     <div class="cardContainer">
         <div class="card">
@@ -130,9 +128,32 @@
         </div>
       </div>
   </main>
+  <div id="luna-loader" style="display: none;">
+    <div class="loader">
+      <div class="circle">
+        <div class="dot"></div>
+        <div class="outline"></div>
+      </div>
+      <div class="circle">
+        <div class="dot"></div>
+        <div class="outline"></div>
+      </div>
+      <div class="circle">
+        <div class="dot"></div>
+        <div class="outline"></div>
+      </div>
+      <div class="circle">
+        <div class="dot"></div>
+        <div class="outline"></div>
+      </div>
+    </div>
+  </div>
 <section>
-  <p>Clique acima para conversar com Luna!</p>
-  <button onclick="voiceListener()" class="startButton" id="startButton"> ATIVAR LUNA </button>
+  <button onclick="voiceListener(); hello(); $(this).fadeOut(1000); $('.button-legend').hide(650);" class="startButton" id="startButton"> ATIVAR LUNA </button>
+  <p class="button-legend">Clique acima para conversar com Luna!</p>
+  <br>
+  <br>
+  <br>
   <br>
 </section>
 <section>
@@ -163,10 +184,10 @@
               <div class="calendar-table__row">
                 <div class="calendar-table__col calendar-table__inactive">
                   <div class="calendar-table__item">
-                    <span>30</span>
+                    <span>31</span>
                   </div>
                 </div>
-                <div class="calendar-table__col calendar-table__today">
+                <div class="calendar-table__col">
                   <div class="calendar-table__item">
                     <span>1</span>
                   </div>
@@ -186,7 +207,7 @@
                     <span>4</span>
                   </div>
                 </div>
-                <div class="calendar-table__col calendar-table__event">
+                <div class="calendar-table__col">
                   <div class="calendar-table__item">
                     <span>5</span>
                   </div>
@@ -198,7 +219,7 @@
                 </div>
               </div>
               <div class="calendar-table__row">
-                <div class="calendar-table__col calendar-table__event">
+                <div class="calendar-table__col">
                   <div class="calendar-table__item">
                     <span>7</span>
                   </div>
@@ -245,17 +266,17 @@
                     <span>15</span>
                   </div>
                 </div>
-                <div class="calendar-table__col calendar-table__event calendar-table__event--long calendar-table__event--start">
+                <div class="calendar-table__col">
                   <div class="calendar-table__item">
                     <span>16</span>
                   </div>
                 </div>
-                <div class="calendar-table__col calendar-table__event calendar-table__event--long">
+                <div class="calendar-table__col">
                   <div class="calendar-table__item">
                     <span>17</span>
                   </div>
                 </div>
-                <div class="calendar-table__col calendar-table__event calendar-table__event--long calendar-table__event--end">
+                <div class="calendar-table__col">
                   <div class="calendar-table__item">
                     <span>18</span>
                   </div>
@@ -302,14 +323,14 @@
                     <span>26</span>
                   </div>
                 </div>
-                <div class="calendar-table__col calendar-table__event calendar-table__event--long calendar-table__event--start">
+                <div class="calendar-table__col">
                   <div class="calendar-table__item">
                     <span>27</span>
                   </div>
                 </div>
               </div>
               <div class="calendar-table__row">
-                <div class="calendar-table__col calendar-table__event calendar-table__event--long calendar-table__event--end">
+                <div class="calendar-table__col">
                   <div class="calendar-table__item">
                     <span>28</span>
                   </div>
@@ -319,7 +340,7 @@
                     <span>29</span>
                   </div>
                 </div>
-                <div class="calendar-table__col">
+                <div class="calendar-table__col calendar-table__today">
                   <div class="calendar-table__item">
                     <span>30</span>
                   </div>
@@ -329,7 +350,7 @@
                     <span>31</span>
                   </div>
                 </div>
-                <div class="calendar-table__col calendar-table__event calendar-table__inactive">
+                <div class="calendar-table__col calendar-table__inactive">
                   <div class="calendar-table__item">
                     <span>1</span>
                   </div>
@@ -349,8 +370,11 @@
           </div>
         </div>
       </div>
+      
       <div class="events-container">
-        <span class="events__title">Eventos programados para esse mês.</span>
+        <span class="events__title">Eventos programados para esse mês:</span>
+        <br>
+        <br>
         <ul class="events__list">
           <li class="events__item">
             <div class="events__item--left">
@@ -371,13 +395,14 @@
               <span class="events__name">Férias!!!</span>
               <span class="events__date">16 de Junho</span>
             </div>
-            <span class="events__tag events__tag--highlighted">All day</span>
+            <span class="events__tag events__tag--highlighted">Dia todo</span>
           </li>
           <li class="events__item">
             <div class="events__item--left">
               <span class="events__name">Visitar a Empresa</span>
               <span class="events__date">15 de Março</span>
             </div>
+            <span class="events__tag events__tag--highlighted">Dia todo</span>
           </li>
         </ul>
       </div>

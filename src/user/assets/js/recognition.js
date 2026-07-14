@@ -13,9 +13,16 @@ function voiceListener() {
 
     recognition.onstart = () => {
         console.log("Luna está ativa e ouvindo!");
-        hello();
     };
-
+    recognition.onend = () => {
+        console.log('Reconhecimento de voz terminado.');
+        setTimeout(startRecognition, 500);
+      };
+      
+      function startRecognition() {
+        recognition.start();
+      }
+      
     recognition.onresult = (event) => {
         const transcript = event.results[event.results.length - 1][0].transcript.toLowerCase();
         
@@ -33,7 +40,7 @@ function voiceListener() {
 
 
     recognition.onerror = (event) => {
-        console.error('Erro de reconhecimento:', event.error);
+        startRecognition()
     };
 
     navigator.mediaDevices.getUserMedia({ audio: true })

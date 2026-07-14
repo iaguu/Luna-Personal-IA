@@ -2,23 +2,22 @@ function hello() {
   const keys = Object.keys(saudacoes);
   const randomKey = keys[Math.floor(Math.random() * keys.length)];
   const randomGreeting = saudacoes[randomKey];
-  speakText(randomGreeting);
+  speakText(randomGreeting, 'pt');
 }
 
 function agradecimento() {
   const keys = Object.keys(agradecimentosComuns);
   const randomKey = keys[Math.floor(Math.random() * keys.length)];
   const randomGreeting = agradecimentosComuns[randomKey];
-  speakText(randomGreeting);
+  speakText(randomGreeting, 'pt');
 }
 
 function cortesia() {
   const keys = Object.keys(respostasAgradecimento);
   const randomKey = keys[Math.floor(Math.random() * keys.length)];
   const randomGreeting = respostasAgradecimento[randomKey];
-  speakText(randomGreeting);
+  speakText(randomGreeting, 'pt');
 }
-
 function getHoraAtual() {
     const now = new Date();
     const hora = now.getHours();
@@ -40,6 +39,26 @@ function getDataFormatada() {
     return `${dia} de ${mes} de ${ano}`;
 }
 
+async function getWeather() {
+  try {
+    const response = await fetch('http://api.weatherapi.com/v1/forecast.json?key=32f05e4aab4f4aa7826101736240801&q=SAO PAULO&days=1&aqi=no&alerts=yes');
+    const data = await response.json();
+
+    const condition = await traduzir(data.current.condition.text, "Português");
+    const temp = Math.floor(data.current.temp_c) + "ºC";
+    const minTemp = Math.floor(data.forecast.forecastday[0].day.mintemp_c) + "ºC";
+    const maxTemp = Math.floor(data.forecast.forecastday[0].day.maxtemp_c) + "ºC";
+
+    const climate = { condition, temp, minTemp, maxTemp };
+
+    return `A temperatura atual é ${climate.temp}, a mínima e a máxima de hoje é de ${minTemp} e ${maxTemp}`
+
+  } catch (error) {
+    console.error('Ocorreu um erro:', error);
+    return "Não foi possível obter os dados meteorológicos, tente novamente mais tarde."
+  }
+}
+
 async function traduzir(texto, idiomaDestino) {
   
   idiomaDestino = mask(idiomaDestino);
@@ -47,11 +66,11 @@ async function traduzir(texto, idiomaDestino) {
   for (const question in languages) {
 
     if (idiomaDestino.includes(mask(question))) {
-        idiomaDestino = idiomaDestino[question]
+        idiomaDestino = languages[question]
       break;
     }
 }
-  
+
     const apiKey = 'AIzaSyDknOL15hdGsG5ljoUcW7VSa83xF0oy8zo';
     const textoCodificado = encodeURIComponent(texto);
     const url = `https://translation.googleapis.com/language/translate/v2?key=${apiKey}&q=${textoCodificado}&target=${idiomaDestino}`;
@@ -60,7 +79,9 @@ async function traduzir(texto, idiomaDestino) {
         const response = await fetch(url);
         const data = await response.json();
         const traducao = data.data.translations[0].translatedText;
+
         return traducao;
+
     } catch (error) {
         console.error('Erro ao traduzir texto:', error);
         return 'Erro na tradução.';

@@ -8,6 +8,7 @@ const simpleCommands = {
     'Poderia me dizer a data de hoje': getDataFormatada(),
     'Que dia é hoje': getDataFormatada(),
     'Qual é a data atual': getDataFormatada(),
+
 };
 
 const advancedCommands = { 
@@ -27,8 +28,21 @@ const advancedCommands = {
         'Dividido': '/'
     },
     languageTraduction:{
-        'Traduza do': '',
-        'Traduza para': '',
-        'Traduza de': ''
+        'Traduza': '',
+    },
+    weatherInfos:{
+        'Qual é a temperatura':  '',
+        'Qual é a temperatura atual': '',
+        'Qual é o clima': '',
+        'Qual é o clima de hoje': '',
+        'Qual é a temperatura lá fora': '',
+        'Qual a temperatura':  '',
+        'Qual a temperatura atual': '',
+        'Qual o clima': '',
+        'Qual o clima de hoje': '',
+        'Qual a temperatura lá fora': '',
+        'Quantos graus está fazendo hoje': '',
+        'Quantos graus estão fazendo hoje': '',
     }
+
 }

@@ -67,33 +67,27 @@
 
   <main>
     <script>
-    function loadWeather() {
-      fetch('http://api.weatherapi.com/v1/forecast.json?key=32f05e4aab4f4aa7826101736240801 &q=SAO PAULO&days=1&aqi=no&alerts=yes')
-        .then(response => response.json())
-        .then(data => {
+async function loadWeather() {
+  try {
+    const response = await fetch('http://api.weatherapi.com/v1/forecast.json?key=32f05e4aab4f4aa7826101736240801&q=SAO PAULO&days=1&aqi=no&alerts=yes');
+    const data = await response.json();
 
-        const condition = () => {if(data.forecast.forecastday[0].day.condition.text == "Sunny"){return "Ensolarado"}}
-        const temp = data.forecast.forecastday[0].day.avgtemp_c + "ºC"
-        const minTemp = data.forecast.forecastday[0].day.mintemp_c + "ºC"
-        const maxTemp = data.forecast.forecastday[0].day.maxtemp_c + "ºC"
+    const condition = await traduzir(data.current.condition.text, "pt-BR");
+    const temp = Math.floor(data.current.temp_c) + "ºC";
+    const minTemp = Math.floor(data.forecast.forecastday[0].day.mintemp_c) + "ºC";
+    const maxTemp = Math.floor(data.forecast.forecastday[0].day.maxtemp_c) + "ºC";
 
-        const climate = {condition, temp, minTemp, maxTemp}
+    const climate = { condition, temp, minTemp, maxTemp };
 
-        $('#weather-status').html(condition);
+    $('#weather-status').html(condition);
+    $('#weather-temp').html(temp);
+    $('#weather-min').html(minTemp);
+    $('#weather-max').html(maxTemp);
+  } catch (error) {
+    console.error('Ocorreu um erro:', error);
+  }
+}
 
-        $('#weather-temp').html(temp);
-
-        $('#weather-min').html(minTemp);
-    
-        $('#weather-max').html(maxTemp);
-    
-
-})
-    .catch(error => {
-        console.error('Ocorreu um erro:', error);
-    });
-
-        }
     </script>
     <div class="cardContainer">
         <div class="card">
@@ -137,7 +131,7 @@
   </main>
 <section>
   <p>Clique acima para conversar com Luna!</p>
-  <button onclick="voiceListener()" class="startButton" id="startButton"> ATIVAR LUNA </button>
+  <button onclick="voiceListener(); hello();" class="startButton" id="startButton"> ATIVAR LUNA </button>
   <br>
   <br>
   <button class="exportBtn" id="exportButton"><b>Salvar Aprendizado (Apenas para Dev's)</b></button>

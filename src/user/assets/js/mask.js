@@ -6,6 +6,7 @@ function mask (especialChar){
     especialChar = especialChar.replace('/[úùûü]/ui', 'u');
     especialChar = especialChar.replace('/[ç]/ui', 'c');
     especialChar = especialChar.replace('/[!]/ui', '');
+    especialChar = especialChar.replace('/[?]/ui', '');
     especialChar = especialChar.toLowerCase();
     return especialChar;
 }

@@ -19,7 +19,6 @@ const respostasAgradecimento = [
     "Estou à disposição.",
     "Sem problemas.",
     "Às ordens.",
-    "Por favor.",
     "O prazer foi meu."
 ];
 
